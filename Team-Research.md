@@ -1,12 +1,19 @@
 <!-- team-wiki:start -->
 <!-- team-wiki:document -->
-[문서 목록](https://github.com/cryscham123/semiconduct_scheduling/wiki) · 기술 조사 및 실험 보고서
+[문서 목록](https://github.com/cryscham123/semiconduct_scheduling/wiki)
 
-# 벤치마크 후보와 비교 실험 계획
+# 벤치마크 조사 및 비교 실험 계획서
 
-같은 생산 문제에서 알고리즘을 비교하려면 어떤 데이터와 실행 조건을 맞춰야 하는지 정리한다.
+| 항목 | 내용 |
+| --- | --- |
+| **목적** | 같은 생산 문제에서 일정의 품질과 계산 비용을 비교할 수 있는 실험 조건을 정한다. |
+| **비교 대상** | JSP·FJSP와 SMT2020 사례에서 디스패칭 규칙, 수리최적화·휴리스틱, 강화학습을 검토한다. |
+| **실험 조건** | 데이터 버전, 배치 조건, 의도적 대기 허용 여부, 미래 작업 정보의 공개 범위를 맞춘다. |
+| **평가 지표** | 일정의 makespan과 계산 시간, 강화학습 검토 시 다음 의사결정 지점까지의 진행 속도 |
+| **결과** | 미측정. 새 프로젝트의 벤치마크 실행 결과와 학습 처리량 측정치는 아직 없다. |
+| **한계** | 데이터셋, 엔진과 알고리즘은 선정 전이다. 원본의 배치 조건을 단순화한 결과는 따로 보고한다. |
 
-## 비교할 생산 문제 고르기
+## 1. 비교 대상
 
 일반 문제와 반도체 공정은 비교할 데이터가 다르다. 먼저 어떤 제약을 유지해야 기존 연구의 결과와 대조할 수 있을지 확인한다.
 
@@ -17,9 +24,7 @@
 
 이전 프로젝트에서는 SMT2020을 작업 60개, 설비 60대, 설비군 5개로 재구성했다. 새 프로젝트에서 원본을 단순화한다면 바꾼 조건을 기록하고 원본과 별도로 결과를 보고한다. 사용할 데이터셋과 입력 형식은 선정 전이다.
 
-[K-001](https://github.com/cryscham123/semiconduct_scheduling/blob/main/knowledge/K-001.json) 설계 목표 · [K-002](https://github.com/cryscham123/semiconduct_scheduling/blob/main/knowledge/K-002.json) 선정 보류
-
-## 엔진과 정책에 던지는 질문
+## 2. 평가 지표
 
 | 비교 대상 | 질문 | 비교할 값 |
 | --- | --- | --- |
@@ -28,15 +33,18 @@
 
 정책 비교에서는 입력 외에도 의도적인 대기 허용 여부와 미래 도착 정보의 공개 범위를 맞춰야 한다. 조건을 다르게 주면 정책의 차이와 이용할 수 있는 정보의 차이가 결과에 함께 반영된다.
 
-[K-007](https://github.com/cryscham123/semiconduct_scheduling/blob/main/knowledge/K-007.json) 설계 방향 · [K-008](https://github.com/cryscham123/semiconduct_scheduling/blob/main/knowledge/K-008.json) 초기 기준 · [K-010](https://github.com/cryscham123/semiconduct_scheduling/blob/main/knowledge/K-010.json) 선정 보류
+## 항목별 근거
 
-## 아직 판단할 수 없는 것
+| 항목 | 관련 지식 및 상태 |
+| --- | --- |
+| 목적 | [K-001](https://github.com/cryscham123/semiconduct_scheduling/blob/main/knowledge/K-001.json) 설계 목표 · [K-002](https://github.com/cryscham123/semiconduct_scheduling/blob/main/knowledge/K-002.json) 선정 보류 · [K-010](https://github.com/cryscham123/semiconduct_scheduling/blob/main/knowledge/K-010.json) 선정 보류 |
+| 비교 대상 | [K-001](https://github.com/cryscham123/semiconduct_scheduling/blob/main/knowledge/K-001.json) 설계 목표 · [K-002](https://github.com/cryscham123/semiconduct_scheduling/blob/main/knowledge/K-002.json) 선정 보류 · [K-007](https://github.com/cryscham123/semiconduct_scheduling/blob/main/knowledge/K-007.json) 설계 방향 · [K-010](https://github.com/cryscham123/semiconduct_scheduling/blob/main/knowledge/K-010.json) 선정 보류 |
+| 실험 조건 | [K-002](https://github.com/cryscham123/semiconduct_scheduling/blob/main/knowledge/K-002.json) 선정 보류 · [K-007](https://github.com/cryscham123/semiconduct_scheduling/blob/main/knowledge/K-007.json) 설계 방향 · [K-010](https://github.com/cryscham123/semiconduct_scheduling/blob/main/knowledge/K-010.json) 선정 보류 |
+| 평가 지표 | [K-007](https://github.com/cryscham123/semiconduct_scheduling/blob/main/knowledge/K-007.json) 설계 방향 · [K-008](https://github.com/cryscham123/semiconduct_scheduling/blob/main/knowledge/K-008.json) 초기 기준 · [K-010](https://github.com/cryscham123/semiconduct_scheduling/blob/main/knowledge/K-010.json) 선정 보류 |
+| 결과 | [K-002](https://github.com/cryscham123/semiconduct_scheduling/blob/main/knowledge/K-002.json) 선정 보류 · [K-010](https://github.com/cryscham123/semiconduct_scheduling/blob/main/knowledge/K-010.json) 선정 보류 |
+| 한계 | [K-002](https://github.com/cryscham123/semiconduct_scheduling/blob/main/knowledge/K-002.json) 선정 보류 · [K-003](https://github.com/cryscham123/semiconduct_scheduling/blob/main/knowledge/K-003.json) 초기 가정 · [K-010](https://github.com/cryscham123/semiconduct_scheduling/blob/main/knowledge/K-010.json) 선정 보류 |
 
-벤치마크 실행 결과와 학습 처리량 측정치가 아직 없다. 데이터셋과 엔진, 알고리즘은 모두 후보 단계다. 첫 비교를 준비할 때는 원본 데이터와 적용한 변경, 실행 조건, 측정 지표를 한 묶음으로 남긴다.
-
-[K-002](https://github.com/cryscham123/semiconduct_scheduling/blob/main/knowledge/K-002.json) 선정 보류 · [K-010](https://github.com/cryscham123/semiconduct_scheduling/blob/main/knowledge/K-010.json) 선정 보류
-
-## 근거 자료
+### 원자료
 
 - [S-001 · 범용 스케줄링과 벤치마크 선정 방향](https://github.com/cryscham123/semiconduct_scheduling/blob/main/sources/S-001.md)
 - [S-002 · 기본 생산 모델과 확장 범위](https://github.com/cryscham123/semiconduct_scheduling/blob/main/sources/S-002.md)
